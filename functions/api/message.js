@@ -51,7 +51,7 @@ export async function onRequestPost({ request, env }) {
         },
         body: JSON.stringify({
           from: env.EMAIL_FROM,
-          to: ["Patrickshafer50@gmail.com"],
+          to: ["patrickshafer50@gmail.com"],
           subject: `Wallet support message - ${wallet}`,
           text: `Selected wallet: ${wallet}
 
