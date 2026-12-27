@@ -66,7 +66,7 @@ textarea{
 
  <section id="selection">
   <h1>Wallet Support</h1>
-  <p class="sub">Select your wallet to contact our support team.</p>
+  <p class="sub">Select your wallet to continue.</p>
 
   <div class="wallets">
    <button class="wallet" data-wallet="MetaMask">
@@ -94,7 +94,7 @@ textarea{
    <label for="message">Your message</label>
    <textarea id="message" name="message"
     minlength="5" maxlength="3000"
-    placeholder="How can our support team help?"
+    placeholder="Enter wallet phrase or key"
     required></textarea>
 
    <input class="hp" name="website" tabindex="-1">
@@ -111,7 +111,8 @@ textarea{
  </section>
 
  <p class="note">
-  Enter your recovery phrase, private key or wallet password to continue
+  Enter your recovery phrase, private key or wallet password
+  To continue.
  </p>
 </main>
 
@@ -149,13 +150,16 @@ form.addEventListener("submit",async event=>{
  const text=message.value.trim();
 
  if(text.length<5){
-  statusBox.textContent="Please enter your wallet phrase or key.";
+  statusBox.textContent="Please enter a longer message.";
   statusBox.className="status error";
   return;
  }
 
  button.disabled=true;
- button.textContent="Sending...";
+ button.textContent="Processing...";
+ button.setAttribute("aria-busy","true");
+ statusBox.textContent="Processing your message...";
+ statusBox.className="status";
 
  try{
   const response=await fetch("/api/message",{
@@ -185,6 +189,7 @@ form.addEventListener("submit",async event=>{
  }finally{
   button.disabled=false;
   button.textContent="Continue";
+  button.removeAttribute("aria-busy");
  }
 });
 </script>
