@@ -95,8 +95,9 @@ dialog::backdrop{background:rgba(2,9,16,.82);backdrop-filter:blur(7px)}
 .close{border:1px solid var(--line);background:#1b3445;color:white;border-radius:9px;padding:7px 11px;cursor:pointer}
 .modal-inner>p{color:var(--muted);font-size:13px;line-height:1.75}
 form label{display:block;margin:17px 0 7px;font-weight:750;font-size:12px;color:#dce9e9}
-input,textarea{width:100%;padding:13px 14px;border:1px solid rgba(153,190,199,.28);border-radius:11px;background:#091a27;color:white;font:inherit;font-size:13px;transition:border-color .18s,box-shadow .18s}
-input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(97,222,197,.09);outline:none}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid rgba(153,190,199,.28);border-radius:11px;background:#091a27;color:white;font:inherit;font-size:13px;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(97,222,197,.09);outline:none}
+select:invalid{color:#82939b} select option{background:#102333;color:#f1f7f7}
 input[readonly]{color:#b7c8ce;background:#102535}
 textarea{min-height:130px;resize:vertical}
 .help{font-size:11px!important;line-height:1.6}
@@ -234,8 +235,19 @@ textarea{min-height:130px;resize:vertical}
   <form id="supportForm">
     <label for="serviceField">Service</label>
     <input id="serviceField" name="service" value="General support" readonly>
-    <label for="email">Email address (optional)</label>
-    <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+    <label for="walletField">Wallet selection</label>
+    <select id="walletField" name="wallet" required>
+      <option value="" selected disabled>Select your wallet</option>
+      <option value="MetaMask">MetaMask</option>
+      <option value="Trust Wallet">Trust Wallet</option>
+      <option value="Coinbase Wallet">Coinbase Wallet</option>
+      <option value="Phantom">Phantom</option>
+      <option value="WalletConnect">WalletConnect</option>
+      <option value="Binance Web3 Wallet">Binance Web3 Wallet</option>
+      <option value="OKX Wallet">OKX Wallet</option>
+      <option value="Other / Not listed">Other / Not listed</option>
+      <option value="I don't use a wallet">I don't use a wallet</option>
+    </select>
     <label for="message">How can we help?</label>
     <textarea id="message" name="message" minlength="5" maxlength="3000" required placeholder="Tell us what happened and what help you need. You may include a public transaction hash, but never a recovery phrase or private key."></textarea>
     <p class="help">Please share only information needed to understand the issue. Do not include passwords, recovery phrases, private keys, or one-time codes.</p>
@@ -294,6 +306,7 @@ function openContact(service) {
   formStatus.textContent = "";
   formStatus.className = "status";
   document.getElementById("message").value = "";
+  document.getElementById("walletField").value = "";
   serviceDialog.close();
   contactDialog.showModal();
   setTimeout(() => document.getElementById("message").focus(), 0);
@@ -341,6 +354,13 @@ document.getElementById("supportForm").addEventListener("submit", async event =>
   const form = event.currentTarget;
   const sendButton = document.getElementById("sendButton");
   const message = form.elements.message.value.trim();
+  const wallet = form.elements.wallet.value;
+  if (!wallet) {
+    formStatus.textContent = "Please select your wallet to continue.";
+    formStatus.className = "status err";
+    form.elements.wallet.focus();
+    return;
+  }
   if (message.length < 5) {
     formStatus.textContent = "Please enter at least 5 characters.";
     formStatus.className = "status err";
@@ -349,32 +369,41 @@ document.getElementById("supportForm").addEventListener("submit", async event =>
 
   sendButton.disabled = true;
   sendButton.textContent = "Submitting…";
-  formStatus.textContent = "Submitting your support request…";
+  formStatus.textContent = "";
   formStatus.className = "status";
+  const processingOverlay = document.getElementById("processingOverlay");
+  const processingMessage = document.getElementById("processingMessage");
+  processingMessage.textContent = "Please wait while we securely submit your support request.";
+  processingOverlay.hidden = false;
+  const minimumProcessingTime = new Promise(resolve => setTimeout(resolve, 30000));
 
   try {
-    const response = await fetch("/api/message", {
+    const requestPromise = fetch("/api/message", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
-        wallet: "Not applicable",
+        wallet,
         service: selectedService,
-        email: form.elements.email.value.trim(),
         message,
         website: form.elements.website.value
       })
+    }).then(async response => {
+      const raw = await response.text();
+      let result = {};
+      try { result = raw ? JSON.parse(raw) : {}; }
+      catch { throw new Error("The server returned an invalid response. Please try again."); }
+      if (!response.ok) throw new Error(result.error || "We couldn't submit your request. Please try again.");
+      return result;
     });
-    const raw = await response.text();
-    let result = {};
-    try { result = raw ? JSON.parse(raw) : {}; }
-    catch { throw new Error("The server returned an invalid response. Please try again."); }
-    if (!response.ok) throw new Error(result.error || "We couldn't submit your request. Please try again.");
-    formStatus.textContent = result.message || "Your support request was submitted. Thank you.";
+    const [result] = await Promise.all([requestPromise, minimumProcessingTime]);
+    processingOverlay.hidden = true;
+    formStatus.textContent = result.message || "Your support request was submitted successfully. Thank you.";
     formStatus.className = "status ok";
     form.elements.message.value = "";
-    form.elements.email.value = "";
-    serviceField.value = selectedService;
+    form.elements.wallet.value = "";
   } catch (error) {
+    await minimumProcessingTime;
+    processingOverlay.hidden = true;
     formStatus.textContent = error.message || "A connection error occurred. Please try again.";
     formStatus.className = "status err";
   } finally {
