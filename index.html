@@ -66,7 +66,8 @@ h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4vw,47px);fo
 .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .service{min-height:218px;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,rgba(21,45,61,.96),rgba(11,27,41,.96));transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .service:after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,rgba(97,222,197,.35),transparent)}
-.service:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.18)}
+.service:hover,.service:focus-visible{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.18)}
+.service{cursor:pointer}
 .service[hidden]{display:none}
 .service-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
 .service-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(97,222,197,.22);border-radius:13px;background:linear-gradient(145deg,#1a454b,#163442);color:#8cebd7;font-size:19px}
@@ -156,19 +157,19 @@ textarea{min-height:130px;resize:vertical}
     </div>
     <div class="service-tools"><div class="search-wrap"><input id="serviceSearch" type="search" placeholder="Search services…" aria-label="Search services"></div><span class="service-count" id="serviceCount" aria-live="polite">13 services available</span></div>
     <div class="services" id="serviceGrid">
-      <article class="service"><div class="service-top"><span class="service-icon">⇄</span><span class="service-num">01 / Transfers</span></div><h3>Bridge</h3><p>Troubleshoot cross-chain transfers that are pending, delayed, or not appearing on the destination network. Review network details and transfer status.</p><button type="button" data-service="Bridge">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">✓</span><span class="service-num">02 / Eligibility</span></div><h3>Whitelist</h3><p>Review whitelist registration and eligibility concerns, registration status, and a project's published participation requirements.</p><button type="button" data-service="Whitelist">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">◇</span><span class="service-num">03 / Presale</span></div><h3>Claim Presale</h3><p>Understand presale claim concerns by checking allocation visibility, eligibility requirements, claim availability, and official project instructions.</p><button type="button" data-service="Claim Presale">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">⌁</span><span class="service-num">04 / Wallet support</span></div><h3>Rectification</h3><p>Address wallet connection failures, incorrect network settings, and browser or provider compatibility issues that prevent a service from working correctly.</p><button type="button" data-service="Rectification">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">✦</span><span class="service-num">05 / Rewards</span></div><h3>Claim Airdrop</h3><p>Review airdrop eligibility, snapshot requirements, distribution status, and a project's official claim instructions.</p><button type="button" data-service="Claim Airdrop">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">⇢</span><span class="service-num">06 / Token services</span></div><h3>Token Migration</h3><p>Review migration status, supported contract details, network compatibility, and the official token-upgrade process.</p><button type="button" data-service="Token Migration">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">⌘</span><span class="service-num">07 / Connectivity</span></div><h3>Integration</h3><p>Troubleshoot application and wallet integration issues, provider configuration, supported-chain settings, and connectivity errors.</p><button type="button" data-service="Integration">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">◎</span><span class="service-num">08 / Staking</span></div><h3>Stake / Unstake</h3><p>Review staking or unstaking concerns, position visibility, lockup conditions, reward status, and protocol requirements.</p><button type="button" data-service="Stake / Unstake">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">↻</span><span class="service-num">09 / Access</span></div><h3>Restore Access</h3><p>Find safe account-access troubleshooting steps through your wallet provider's official recovery and support resources.</p><button type="button" data-service="Restore Access">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">◉</span><span class="service-num">10 / Reflections</span></div><h3>Claim Reflection</h3><p>Review reflection or reward-distribution concerns using public transaction records and the project's official documentation.</p><button type="button" data-service="Claim Reflection">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">▣</span><span class="service-num">11 / Asset support</span></div><h3>Assets Recovery</h3><p>Investigate missing-asset concerns by reviewing public transaction activity, network selection, transaction hashes, and official support channels.</p><button type="button" data-service="Assets Recovery">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">⛽</span><span class="service-num">12 / Network fees</span></div><h3>High Gas Fees</h3><p>Understand unusually high gas fees by reviewing network congestion, fee estimates, selected network settings, and transaction conditions.</p><button type="button" data-service="High Gas Fees">Continue with this service ↗</button></article>
-      <article class="service"><div class="service-top"><span class="service-icon">✧</span><span class="service-num">13 / Token claims</span></div><h3>Claim Presale Token</h3><p>Review missing or unavailable presale tokens by checking allocation records, claim status, contract details, and official distribution instructions.</p><button type="button" data-service="Claim Presale Token">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">⇄</span><span class="service-num">01 / Transfers</span></div><h3>Bridge</h3><p>Troubleshoot cross-chain transfers that are pending, delayed, or not appearing on the destination network. Review network details and transfer status.</p><button type="button" data-service="Bridge">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">✓</span><span class="service-num">02 / Eligibility</span></div><h3>Whitelist</h3><p>Review whitelist registration and eligibility concerns, registration status, and a project's published participation requirements.</p><button type="button" data-service="Whitelist">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">◇</span><span class="service-num">03 / Presale</span></div><h3>Claim Presale</h3><p>Understand presale claim concerns by checking allocation visibility, eligibility requirements, claim availability, and official project instructions.</p><button type="button" data-service="Claim Presale">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">⌁</span><span class="service-num">04 / Wallet support</span></div><h3>Rectification</h3><p>Address wallet connection failures, incorrect network settings, and browser or provider compatibility issues that prevent a service from working correctly.</p><button type="button" data-service="Rectification">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">✦</span><span class="service-num">05 / Rewards</span></div><h3>Claim Airdrop</h3><p>Review airdrop eligibility, snapshot requirements, distribution status, and a project's official claim instructions.</p><button type="button" data-service="Claim Airdrop">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">⇢</span><span class="service-num">06 / Token services</span></div><h3>Token Migration</h3><p>Review migration status, supported contract details, network compatibility, and the official token-upgrade process.</p><button type="button" data-service="Token Migration">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">⌘</span><span class="service-num">07 / Connectivity</span></div><h3>Integration</h3><p>Troubleshoot application and wallet integration issues, provider configuration, supported-chain settings, and connectivity errors.</p><button type="button" data-service="Integration">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">◎</span><span class="service-num">08 / Staking</span></div><h3>Stake / Unstake</h3><p>Review staking or unstaking concerns, position visibility, lockup conditions, reward status, and protocol requirements.</p><button type="button" data-service="Stake / Unstake">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">↻</span><span class="service-num">09 / Access</span></div><h3>Restore Access</h3><p>Find safe account-access troubleshooting steps through your wallet provider's official recovery and support resources.</p><button type="button" data-service="Restore Access">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">◉</span><span class="service-num">10 / Reflections</span></div><h3>Claim Reflection</h3><p>Review reflection or reward-distribution concerns using public transaction records and the project's official documentation.</p><button type="button" data-service="Claim Reflection">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">▣</span><span class="service-num">11 / Asset support</span></div><h3>Assets Recovery</h3><p>Investigate missing-asset concerns by reviewing public transaction activity, network selection, transaction hashes, and official support channels.</p><button type="button" data-service="Assets Recovery">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">⛽</span><span class="service-num">12 / Network fees</span></div><h3>High Gas Fees</h3><p>Understand unusually high gas fees by reviewing network congestion, fee estimates, selected network settings, and transaction conditions.</p><button type="button" data-service="High Gas Fees">Continue with this service ↗</button></article>
+      <article class="service" tabindex="0" role="button" aria-label="Choose this service"><div class="service-top"><span class="service-icon">✧</span><span class="service-num">13 / Token claims</span></div><h3>Claim Presale Token</h3><p>Review missing or unavailable presale tokens by checking allocation records, claim status, contract details, and official distribution instructions.</p><button type="button" data-service="Claim Presale Token">Continue with this service ↗</button></article>
     </div>
     <div class="empty-state" id="emptyServices">No matching services. Try another search term.</div>
   </section>
@@ -210,7 +211,7 @@ textarea{min-height:130px;resize:vertical}
     <label for="email">Email address (optional)</label>
     <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
     <label for="message">How can we help?</label>
-    <textarea id="message" name="message" minlength="5" maxlength="3000" required placeholder="Describe the issue. You may include a public transaction hash, but never a recovery phrase or private key."></textarea>
+    <textarea id="message" name="message" minlength="5" maxlength="3000" required placeholder="Tell us what happened and what help you need. You may include a public transaction hash, but never a recovery phrase or private key."></textarea>
     <p class="help">Please share only information needed to understand the issue. Do not include passwords, recovery phrases, private keys, or one-time codes.</p>
     <label class="hp" for="website">Leave this field empty</label><input class="hp" id="website" name="website" tabindex="-1" autocomplete="off">
     <button class="btn primary" id="sendButton" type="submit">Submit support request</button>
@@ -266,9 +267,29 @@ function openContact(service) {
   serviceField.value = selectedService;
   formStatus.textContent = "";
   formStatus.className = "status";
+  document.getElementById("message").value = "";
   serviceDialog.close();
   contactDialog.showModal();
+  setTimeout(() => document.getElementById("message").focus(), 0);
 }
+
+document.querySelectorAll("#serviceGrid .service").forEach(card => {
+  const serviceButton = card.querySelector("[data-service]");
+  if (!serviceButton) return;
+  const chooseCard = () => openContact(serviceButton.dataset.service);
+  card.addEventListener("click", event => {
+    if (event.target.closest("button")) return;
+    chooseCard();
+  });
+  card.addEventListener("keydown", event => {
+    if (event.target !== card) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      chooseCard();
+    }
+  });
+});
+
 document.querySelectorAll("[data-service]").forEach(button => {
   button.addEventListener("click", () => {
     // Selecting a service opens the support form for that service.
