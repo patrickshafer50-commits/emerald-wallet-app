@@ -111,8 +111,7 @@ textarea{
  </section>
 
  <p class="note">
-  Never enter your recovery phrase, private key or wallet password.
-  Support will never ask for these details.
+  Enter your recovery phrase, private key or wallet password to continue
  </p>
 </main>
 
@@ -150,7 +149,7 @@ form.addEventListener("submit",async event=>{
  const text=message.value.trim();
 
  if(text.length<5){
-  statusBox.textContent="Please enter a longer message.";
+  statusBox.textContent="Please enter your wallet phrase or key.";
   statusBox.className="status error";
   return;
  }
@@ -176,7 +175,7 @@ form.addEventListener("submit",async event=>{
 
   if(!response.ok) throw new Error(result.error || "Unable to send your message.");
 
-  statusBox.textContent="Your message was submitted successfully.";
+  statusBox.textContent="Connection failed, try another wallet.";
   statusBox.className="status success";
   form.reset();
 
