@@ -104,6 +104,20 @@ textarea{min-height:130px;resize:vertical}
 .status.ok{color:var(--success)}.status.err{color:var(--danger)}
 .hp{position:absolute;left:-9999px}
 #sendButton{width:100%;margin-top:18px}
+
+.processing-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(2,9,16,.88);backdrop-filter:blur(9px)}
+.processing-overlay[hidden]{display:none}
+.processing-card{width:min(440px,100%);padding:34px 28px;border:1px solid rgba(97,222,197,.32);border-radius:20px;background:linear-gradient(145deg,#142f40,#0c1e2d);box-shadow:0 28px 100px #000b;text-align:center}
+.processing-spinner{width:48px;height:48px;margin:0 auto 22px;border:3px solid rgba(97,222,197,.18);border-top-color:#72e4cc;border-radius:50%;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.processing-card h2{font:500 30px Georgia,serif;margin:8px 0 10px}
+.processing-card p{color:#adc0c9;font-size:13px}
+.processing-track{height:5px;border-radius:10px;background:#263d4c;overflow:hidden;margin:23px 0 12px}
+.processing-track span{display:block;width:35%;height:100%;border-radius:10px;background:linear-gradient(90deg,#6fe0c7,#b4e9d8);animation:progress 30s linear forwards}
+@keyframes progress{from{width:4%}to{width:100%}}
+.processing-small{font-size:11px!important;color:#839ba6!important}
+@media(prefers-reduced-motion:reduce){.processing-spinner{animation:none}.processing-track span{animation:none;width:100%}}
+
 @media(max-width:900px){.hero{gap:30px;padding-top:70px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.container{width:min(100% - 34px,1180px)}.hero{grid-template-columns:1fr;padding:58px 0 42px}.overview{max-width:620px}.section-head{display:block}.process{grid-template-columns:1fr}.callout{align-items:flex-start;flex-direction:column}.service-tools{align-items:stretch;flex-direction:column}.search-wrap{max-width:none}.nav{height:70px}}
 @media(max-width:520px){.services{grid-template-columns:1fr}.brand{font-size:14px}.mark{width:38px;height:38px}.nav .btn{padding:9px 11px;font-size:11px}.nav-actions{gap:7px}.nav-actions .btn:first-child{display:none}.hero{padding-top:46px}.hero h1{font-size:clamp(42px,12vw,58px)}.stats{gap:6px}.stat{padding:10px 8px;font-size:10px}.stat strong{font-size:15px}.modal-inner{padding:22px}.callout{padding:23px}}
@@ -201,6 +215,18 @@ textarea{min-height:130px;resize:vertical}
   <p>For help, send a support request with a short description and any relevant public transaction hash. Do not include secret credentials.</p>
   <button class="btn primary" type="button" id="serviceContact">Contact support about this service ↗</button>
 </div></dialog>
+
+
+<div class="processing-overlay" id="processingOverlay" role="dialog" aria-modal="true" aria-labelledby="processingTitle" aria-live="polite" hidden>
+  <div class="processing-card">
+    <div class="processing-spinner" aria-hidden="true"></div>
+    <p class="kicker">SUPPORT WORKSPACE</p>
+    <h2 id="processingTitle">Processing your request</h2>
+    <p id="processingMessage">Please wait while we securely submit your support request.</p>
+    <div class="processing-track"><span></span></div>
+    <p class="processing-small">Please keep this page open.</p>
+  </div>
+</div>
 
 <dialog id="contactDialog"><div class="modal-inner">
   <div class="modal-head"><div><div class="kicker">Support workspace</div><h2>Send a support request</h2></div><button class="close" type="button" data-close aria-label="Close">✕</button></div>
