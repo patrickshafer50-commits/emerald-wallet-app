@@ -103,7 +103,7 @@ textarea{min-height:130px;resize:vertical}.help{font-size:11px!important;line-he
 .processing-steps span:nth-child(2){animation-delay:.15s}.processing-steps span:nth-child(3){animation-delay:.3s}
 @keyframes step-bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
 .processing-track{height:5px;border-radius:10px;background:#263d4c;overflow:hidden;margin:20px 0 12px}
-.processing-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#6fe0c7,#b4e9d8);box-shadow:0 0 12px rgba(111,224,199,.45)}
+.processing-track span{display:block;width:38%;height:100%;border-radius:10px;background:linear-gradient(90deg,#6fe0c7,#b4e9d8);box-shadow:0 0 12px rgba(111,224,199,.45);animation:processing-progress 1.35s ease-in-out infinite alternate}@keyframes processing-progress{from{transform:translateX(-8%)}to{transform:translateX(175%)}}
 .processing-small{font-size:11px!important;color:#839ba6!important}
 @media(prefers-reduced-motion:reduce){.processing-card,.orbit,.orbit-two,.orbit-dot,.processing-core,.core-check,.processing-spark,.processing-steps span{animation:none}.processing-track span{transition:none}}
 @media(max-width:900px){.hero{gap:30px;padding-top:70px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -215,51 +215,69 @@ document.querySelectorAll("[data-open-contact]").forEach(button=>button.addEvent
 document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>button.closest("dialog").close()));
 contactDialog.addEventListener("click",event=>{if(event.target===contactDialog)contactDialog.close();});
 
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 document.getElementById("supportForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const form=event.currentTarget,sendButton=document.getElementById("sendButton");
  const message=form.elements.message.value.trim(),wallet=form.elements.wallet.value;
  if(!wallet){formStatus.textContent="Please select your wallet to continue.";formStatus.className="status err";form.elements.wallet.focus();return;}
  if(message.length<5){formStatus.textContent="Please enter at least 5 characters.";formStatus.className="status err";return;}
- sendButton.disabled=true;sendButton.textContent="Please wait…";formStatus.textContent="";formStatus.className="status";
+
+ sendButton.disabled=true;
+ sendButton.textContent="Sending…";
+ formStatus.textContent="";
+ formStatus.className="status";
+
  const overlay=document.getElementById("processingOverlay");
- const progress=document.getElementById("processingProgress");
  const timerLabel=document.getElementById("processingTimer");
- const minDisplayMs=30000+Math.floor(Math.random()*15001); // 30–45 seconds
  const startedAt=Date.now();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),25000);
+
  overlay.hidden=false;
- progress.style.transition="none";progress.style.width="0%";
- requestAnimationFrame(()=>{progress.style.transition=`width ${minDisplayMs}ms linear`;progress.style.width="100%";});
- let countdownInterval=setInterval(()=>{
-   const elapsed=Date.now()-startedAt;
-   const remaining=Math.max(0,Math.ceil((minDisplayMs-elapsed)/1000));
-   timerLabel.textContent=remaining?`Please keep this page open · Estimated minimum wait: ${remaining}s`:"Finalising your request…";
- },250);
- const minimumWait=wait(minDisplayMs);
+ timerLabel.textContent="Connecting securely to the support service…";
+ const elapsedTimer=setInterval(()=>{
+   const seconds=Math.floor((Date.now()-startedAt)/1000);
+   timerLabel.textContent=`Processing your request · ${seconds}s`;
+ },1000);
+
  try{
-   const request=fetch("/api/message",{
-     method:"POST",headers:{"Content-Type":"application/json"},
-     body:JSON.stringify({wallet,service:selectedService,message,website:form.elements.website.value})
-   }).then(async response=>{
-     const raw=await response.text();let result={};
-     try{result=raw?JSON.parse(raw):{};}catch{throw new Error("The server returned an invalid response. Please try again.");}
-     if(!response.ok)throw new Error(result.error||"We couldn't submit your request. Please try again.");
-     if(result.success===false)throw new Error(result.error||"We couldn't submit your request. Please try again.");
-     return result;
+   const response=await fetch("/api/message",{
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     signal:controller.signal,
+     body:JSON.stringify({
+       wallet,
+       service:selectedService,
+       message,
+       website:form.elements.website.value
+     })
    });
-   const [result]=await Promise.all([request,minimumWait]);
-   clearInterval(countdownInterval);
-   overlay.hidden=true;
-   formStatus.textContent="Your support request was emailed successfully. Thank you.";
+
+   const raw=await response.text();
+   let result={};
+   try{result=raw?JSON.parse(raw):{};}
+   catch{throw new Error("The server returned an invalid response. Please try again.");}
+
+   if(!response.ok)throw new Error(result.error||`The server returned an error (${response.status}). Please try again.`);
+   if(result.success===false)throw new Error(result.error||"We couldn't submit your request. Please try again.");
+
+   formStatus.textContent="Your support request was submitted successfully.";
    formStatus.className="status ok";
-   form.elements.message.value="";form.elements.wallet.value="";
+   form.elements.message.value="";
+   form.elements.wallet.value="";
  }catch(error){
-   await minimumWait;clearInterval(countdownInterval);overlay.hidden=true;
-   formStatus.textContent=error.message||"A connection error occurred. Please try again.";
+   if(error.name==="AbortError"){
+     formStatus.textContent="The support server took too long to respond. Please try again.";
+   }else{
+     formStatus.textContent=error.message||"A connection error occurred. Please try again.";
+   }
    formStatus.className="status err";
  }finally{
-   sendButton.disabled=false;sendButton.textContent="Submit support request";
+   clearTimeout(timeout);
+   clearInterval(elapsedTimer);
+   overlay.hidden=true;
+   sendButton.disabled=false;
+   sendButton.textContent="Submit support request";
  }
 });
 </script>
