@@ -79,15 +79,33 @@ textarea{min-height:130px;resize:vertical}.help{font-size:11px!important;line-he
 #sendButton{width:100%;margin-top:18px}
 .processing-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(2,9,16,.88);backdrop-filter:blur(9px)}
 .processing-overlay[hidden]{display:none}
-.processing-card{width:min(440px,100%);padding:34px 28px;border:1px solid rgba(97,222,197,.32);border-radius:20px;background:linear-gradient(145deg,#142f40,#0c1e2d);box-shadow:0 28px 100px #000b;text-align:center}
-.processing-spinner{width:64px;height:64px;margin:0 auto 22px;position:relative;border:3px solid rgba(97,222,197,.16);border-top-color:#72e4cc;border-right-color:#b4e9d8;border-radius:50%;animation:spin .8s linear infinite}
-.processing-spinner:after{content:"";position:absolute;inset:8px;border:2px solid rgba(97,222,197,.12);border-bottom-color:#72e4cc;border-radius:50%;animation:spin-reverse 1.2s linear infinite}
+.processing-card{width:min(460px,100%);padding:32px 30px 29px;border:1px solid rgba(97,222,197,.38);border-radius:24px;background:radial-gradient(circle at 50% 12%,rgba(65,194,169,.13),transparent 38%),linear-gradient(145deg,#142f40,#0c1e2d);box-shadow:0 28px 100px #000b,0 0 55px rgba(67,209,181,.09);text-align:center;animation:popup-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popup-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.processing-visual{width:126px;height:126px;position:relative;margin:0 auto 18px;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid rgba(113,226,204,.28);border-radius:50%;inset:8px;animation:spin 5s linear infinite}
+.orbit-two{inset:20px;border-style:dashed;border-color:rgba(217,189,136,.38);animation:spin-reverse 7s linear infinite}
+.orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#8cebd7;box-shadow:0 0 15px rgba(97,222,197,.8)}
+.dot-one{top:8px;left:59px;animation:dot-pulse 1.2s ease-in-out infinite}
+.dot-two{right:10px;bottom:28px;width:7px;height:7px;background:#d9bd88;animation:dot-pulse 1.2s .3s ease-in-out infinite}
+.dot-three{left:16px;bottom:30px;width:6px;height:6px;animation:dot-pulse 1.2s .6s ease-in-out infinite}
+.processing-core{width:58px;height:58px;display:grid;place-items:center;border:1px solid rgba(122,232,210,.65);border-radius:19px;background:linear-gradient(145deg,#1b5b58,#123a47);box-shadow:0 0 30px rgba(97,222,197,.2),inset 0 0 18px rgba(97,222,197,.12);animation:core-breathe 1.8s ease-in-out infinite}
+.core-check{font-size:28px;font-weight:800;color:#a9f4e3;text-shadow:0 0 14px rgba(97,222,197,.5);animation:arrow-float 1.3s ease-in-out infinite}
+.processing-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#f0d7a5;box-shadow:0 0 12px #f0d7a5}
+.spark-one{top:25px;right:25px;animation:twinkle 1.4s infinite}.spark-two{bottom:17px;right:38px;animation:twinkle 1.4s .7s infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes spin-reverse{to{transform:rotate(-360deg)}}
+@keyframes dot-pulse{0%,100%{transform:scale(.75);opacity:.55}50%{transform:scale(1.35);opacity:1}}
+@keyframes core-breathe{0%,100%{transform:scale(.96);box-shadow:0 0 18px rgba(97,222,197,.14)}50%{transform:scale(1.04);box-shadow:0 0 34px rgba(97,222,197,.3)}}
+@keyframes arrow-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
 .processing-card h2{font:500 30px Georgia,serif;margin:8px 0 10px}.processing-card p{color:#adc0c9;font-size:13px}
-.processing-track{height:5px;border-radius:10px;background:#263d4c;overflow:hidden;margin:23px 0 12px}
-.processing-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#6fe0c7,#b4e9d8)}
+.processing-steps{display:flex;justify-content:center;gap:7px;margin:17px 0 0}
+.processing-steps span{width:6px;height:6px;border-radius:50%;background:#71e2cb;animation:step-bounce 1s ease-in-out infinite}
+.processing-steps span:nth-child(2){animation-delay:.15s}.processing-steps span:nth-child(3){animation-delay:.3s}
+@keyframes step-bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+.processing-track{height:5px;border-radius:10px;background:#263d4c;overflow:hidden;margin:20px 0 12px}
+.processing-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#6fe0c7,#b4e9d8);box-shadow:0 0 12px rgba(111,224,199,.45)}
 .processing-small{font-size:11px!important;color:#839ba6!important}
-@media(prefers-reduced-motion:reduce){.processing-spinner,.processing-spinner:after{animation:none}.processing-track span{transition:none}}
+@media(prefers-reduced-motion:reduce){.processing-card,.orbit,.orbit-two,.orbit-dot,.processing-core,.core-check,.processing-spark,.processing-steps span{animation:none}.processing-track span{transition:none}}
 @media(max-width:900px){.hero{gap:30px;padding-top:70px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.container{width:min(100% - 34px,1180px)}.hero{grid-template-columns:1fr;padding:58px 0 42px}.overview{max-width:620px}.section-head{display:block}.process{grid-template-columns:1fr}.callout{align-items:flex-start;flex-direction:column}.service-tools{align-items:stretch;flex-direction:column}.search-wrap{max-width:none}.nav{height:70px}}
 @media(max-width:520px){.services{grid-template-columns:1fr}.brand{font-size:14px}.mark{width:38px;height:38px}.nav .btn{padding:9px 11px;font-size:11px}.nav-actions{gap:7px}.nav-actions .btn:first-child{display:none}.hero{padding-top:46px}.hero h1{font-size:clamp(42px,12vw,58px)}.stats{gap:6px}.stat{padding:10px 8px;font-size:10px}.stat strong{font-size:15px}.modal-inner{padding:22px}.callout{padding:23px}}
@@ -137,7 +155,20 @@ textarea{min-height:130px;resize:vertical}.help{font-size:11px!important;line-he
 <footer><div class="container"><strong>Already Solve</strong> · Digital asset services<p class="security">Security notice: Never share your recovery phrase, private key, wallet password, or one-time authentication codes. Support should never ask you for these details. This page provides service information and support contact only; it does not connect to or control a wallet.</p></div></footer>
 
 <div class="processing-overlay" id="processingOverlay" role="dialog" aria-modal="true" aria-labelledby="processingTitle" aria-live="polite" hidden>
-<div class="processing-card"><div class="processing-spinner" aria-hidden="true"></div><p class="kicker">SUPPORT WORKSPACE</p><h2 id="processingTitle">Processing your request</h2><p id="processingMessage">Please wait while we securely submit your support request.</p><div class="processing-track"><span id="processingProgress"></span></div><p class="processing-small" id="processingTimer">Please keep this page open.</p></div></div>
+<div class="processing-card">
+  <div class="processing-visual" aria-hidden="true">
+    <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+    <span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span>
+    <div class="processing-core"><span class="core-check">↗</span></div>
+    <div class="processing-spark spark-one"></div><div class="processing-spark spark-two"></div>
+  </div>
+  <p class="kicker">SUPPORT WORKSPACE</p>
+  <h2 id="processingTitle">Processing your request</h2>
+  <p id="processingMessage">Securely sending your support request. This may take a little moment.</p>
+  <div class="processing-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="processing-track"><span id="processingProgress"></span></div>
+  <p class="processing-small" id="processingTimer">Please keep this page open while we process your request.</p>
+</div></div>
 
 <dialog id="contactDialog"><div class="modal-inner">
 <div class="modal-head"><div><div class="kicker">Support workspace</div><h2>Send a support request</h2></div><button class="close" type="button" data-close aria-label="Close">✕</button></div>
