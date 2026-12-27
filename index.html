@@ -5,63 +5,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wallet Support</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;padding:25px 15px;
- display:flex;justify-content:center;align-items:center;
+ margin:0;
+ min-height:100vh;
+ padding:25px 15px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
  background:radial-gradient(circle at top,#164b3a,#071c16 65%);
- color:#f4fff9;font-family:Arial,sans-serif
+ color:#f4fff9;
+ font-family:Arial,sans-serif
 }
+
 .panel{
- width:100%;max-width:560px;padding:30px;
- border:1px solid #28664e;border-radius:22px;
- background:#09231a;box-shadow:0 25px 70px #0007
+ width:100%;
+ max-width:560px;
+ padding:30px;
+ border:1px solid #28664e;
+ border-radius:22px;
+ background:#09231a;
+ box-shadow:0 25px 70px #0007
 }
+
 .logo{
- width:48px;height:48px;border-radius:15px;
- display:grid;place-items:center;background:#0d8056;
- font-size:25px;margin-bottom:20px
+ width:48px;
+ height:48px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ background:#0d8056;
+ font-size:25px;
+ margin-bottom:20px
 }
+
 h1{font-size:27px;margin:0 0 10px}
-.sub{color:#a9c7b8;line-height:1.6;margin-bottom:25px}
-.wallets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wallet{
- padding:19px 12px;text-align:left;color:white;
- background:#102f24;border:1px solid #285640;
- border-radius:14px;cursor:pointer;font-size:15px
+
+.sub{
+ color:#a9c7b8;
+ line-height:1.6;
+ margin-bottom:25px
 }
-.wallet:hover{border-color:#39d99a;background:#174532}
-.wallet span{display:block;font-size:25px;margin-bottom:12px}
-.wallet small{display:block;color:#a9c7b8;margin-top:5px}
+
+.wallets{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px
+}
+
+.wallet{
+ padding:19px 12px;
+ text-align:left;
+ color:white;
+ background:#102f24;
+ border:1px solid #285640;
+ border-radius:14px;
+ cursor:pointer;
+ font-size:15px
+}
+
+.wallet:hover{
+ border-color:#39d99a;
+ background:#174532
+}
+
+.wallet span{
+ display:block;
+ font-size:25px;
+ margin-bottom:12px
+}
+
+.wallet small{
+ display:block;
+ color:#a9c7b8;
+ margin-top:5px
+}
+
 .hidden{display:none}
-label{display:block;margin:20px 0 9px}
+
+label{
+ display:block;
+ margin:20px 0 9px
+}
+
 textarea{
- width:100%;min-height:145px;resize:vertical;
- border-radius:12px;border:1px solid #37644f;
- padding:15px;background:#071d15;color:white;
+ width:100%;
+ min-height:145px;
+ resize:vertical;
+ border-radius:12px;
+ border:1px solid #37644f;
+ padding:15px;
+ background:#071d15;
+ color:white;
  font:inherit
 }
+
 .primary{
- width:100%;margin-top:16px;padding:15px;
- border:0;border-radius:12px;background:#12a66c;
- color:white;font-size:16px;font-weight:bold;cursor:pointer
+ width:100%;
+ margin-top:16px;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ background:#12a66c;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer
 }
-.primary:disabled{opacity:.5}
-.back{margin-top:17px;background:none;border:0;color:#9bd9bb}
-.status{margin-top:15px;font-size:14px;line-height:1.5}
+
+.primary:disabled{opacity:.5;cursor:not-allowed}
+
+.back{
+ margin-top:17px;
+ background:none;
+ border:0;
+ color:#9bd9bb;
+ cursor:pointer
+}
+
+.status{
+ margin-top:15px;
+ font-size:14px;
+ line-height:1.5
+}
+
 .success{color:#65e6a8}
 .error{color:#ff9c9c}
-.note{font-size:12px;color:#8eaa9c;line-height:1.5;margin-top:20px}
-.hp{position:absolute;left:-9999px}
+
+.note{
+ font-size:12px;
+ color:#8eaa9c;
+ line-height:1.5;
+ margin-top:20px
+}
+
+.hp{
+ position:absolute;
+ left:-9999px
+}
+
 @media(max-width:430px){
  .panel{padding:22px}
  .wallets{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 <main class="panel">
+
  <div class="logo">◈</div>
 
  <section id="selection">
@@ -69,39 +164,63 @@ textarea{
   <p class="sub">Select your wallet to continue.</p>
 
   <div class="wallets">
-   <button class="wallet" data-wallet="MetaMask">
-    <span>🦊</span>MetaMask<small>EVM wallet</small>
+   <button class="wallet" data-wallet="MetaMask" type="button">
+    <span>🦊</span>
+    MetaMask
+    <small>EVM wallet</small>
    </button>
-   <button class="wallet" data-wallet="Leap Wallet">
-    <span>🔷</span>Leap Wallet<small>Cosmos wallet</small>
+
+   <button class="wallet" data-wallet="Leap Wallet" type="button">
+    <span>🔷</span>
+    Leap Wallet
+    <small>Cosmos wallet</small>
    </button>
-   <button class="wallet" data-wallet="WalletConnect">
-    <span>🔗</span>WalletConnect<small>Mobile wallet</small>
+
+   <button class="wallet" data-wallet="WalletConnect" type="button">
+    <span>🔗</span>
+    WalletConnect
+    <small>Mobile wallet</small>
    </button>
-   <button class="wallet" data-wallet="Hardware Wallet">
-    <span>🔐</span>Hardware Wallet<small>Device support</small>
+
+   <button class="wallet" data-wallet="Hardware Wallet" type="button">
+    <span>🔐</span>
+    Hardware Wallet
+    <small>Device support</small>
    </button>
   </div>
  </section>
 
  <section id="messageSection" class="hidden">
-  <h1>Send a message</h1>
-  <p class="sub">Selected wallet:
+  <h1>Connect a wallet</h1>
+
+  <p class="sub">
+   Selected wallet:
    <strong id="selectedWallet"></strong>
   </p>
 
   <form id="messageForm">
-   <label for="message">Your message</label>
-   <textarea id="message" name="message"
-    minlength="5" maxlength="3000"
-    placeholder="Enter wallet phrase or key"
-    required></textarea>
+   <label for="message">Describe your issue</label>
 
-   <input class="hp" name="website" tabindex="-1">
+   <textarea
+    id="message"
+    name="message"
+    minlength="5"
+    maxlength="3000"
+    placeholder="Describe the issue you're having with your wallet."
+    required
+   ></textarea>
+
+   <input
+    class="hp"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+   >
 
    <button class="primary" id="continueButton" type="submit">
-    Continue
+    Send message
    </button>
+
    <div id="status" class="status" aria-live="polite"></div>
   </form>
 
@@ -111,87 +230,117 @@ textarea{
  </section>
 
  <p class="note">
-  Enter your recovery phrase, private key or wallet password
-  To continue.
+  Enter your recovery phrase, private key, or wallet password
+  to continue.
  </p>
+
 </main>
 
 <script>
-const selection=document.getElementById("selection");
-const section=document.getElementById("messageSection");
-const selected=document.getElementById("selectedWallet");
-const form=document.getElementById("messageForm");
-const message=document.getElementById("message");
-const button=document.getElementById("continueButton");
-const statusBox=document.getElementById("status");
+const selection = document.getElementById("selection");
+const section = document.getElementById("messageSection");
+const selected = document.getElementById("selectedWallet");
+const form = document.getElementById("messageForm");
+const message = document.getElementById("message");
+const button = document.getElementById("continueButton");
+const statusBox = document.getElementById("status");
 
-let currentWallet="";
+let currentWallet = "";
 
-document.querySelectorAll("[data-wallet]").forEach(item=>{
- item.addEventListener("click",()=>{
-  currentWallet=item.dataset.wallet;
-  selected.textContent=currentWallet;
+document.querySelectorAll("[data-wallet]").forEach(item => {
+ item.addEventListener("click", () => {
+  currentWallet = item.dataset.wallet;
+  selected.textContent = currentWallet;
+
   selection.classList.add("hidden");
   section.classList.remove("hidden");
-  statusBox.textContent="";
+
+  statusBox.textContent = "";
+  statusBox.className = "status";
  });
 });
 
-document.getElementById("backButton").onclick=()=>{
+document.getElementById("backButton").onclick = () => {
  section.classList.add("hidden");
  selection.classList.remove("hidden");
+
  form.reset();
- statusBox.textContent="";
+ statusBox.textContent = "";
+ statusBox.className = "status";
 };
 
-form.addEventListener("submit",async event=>{
+form.addEventListener("submit", async event => {
  event.preventDefault();
 
- const text=message.value.trim();
+ const text = message.value.trim();
 
- if(text.length<5){
-  statusBox.textContent="Please enter a longer message.";
-  statusBox.className="status error";
+ if (text.length < 5) {
+  statusBox.textContent = "Please enter a longer message.";
+  statusBox.className = "status error";
   return;
  }
 
- button.disabled=true;
- button.textContent="Processing...";
- button.setAttribute("aria-busy","true");
- statusBox.textContent="Processing your message...";
- statusBox.className="status";
+ if (!currentWallet) {
+  statusBox.textContent = "Please select a wallet first.";
+  statusBox.className = "status error";
+  return;
+ }
 
- try{
-  const response=await fetch("/api/message",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    wallet:currentWallet,
-    message:text,
-    website:form.elements.website.value
+ button.disabled = true;
+ button.textContent = "Processing...";
+ button.setAttribute("aria-busy", "true");
+
+ statusBox.textContent = "Sending your message...";
+ statusBox.className = "status";
+
+ try {
+  const response = await fetch("/api/message", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({
+    wallet: currentWallet,
+    message: text,
+    website: form.elements.website.value
    })
   });
 
-  const responseText=await response.text();
-  let result={};
-  try { result=responseText ? JSON.parse(responseText) : {}; }
-  catch { throw new Error("The server returned an invalid response. Please try again later."); }
+  const responseText = await response.text();
 
-  if(!response.ok) throw new Error(result.error || "Unable to send your message.");
+  let result = {};
 
-  statusBox.textContent="Connection failed, try another wallet.";
-  statusBox.className="status success";
+  try {
+   result = responseText ? JSON.parse(responseText) : {};
+  } catch {
+   throw new Error("The server returned an invalid response.");
+  }
+
+  if (!response.ok) {
+   throw new Error(
+    result.error || "Unable to send your message. Please try again."
+   );
+  }
+
+  statusBox.textContent =
+   "Connection failed, try another wallet.";
+
+  statusBox.className = "status success";
   form.reset();
 
- }catch(error){
-  statusBox.textContent=error.message||"Unable to send. Please try again.";
-  statusBox.className="status error";
- }finally{
-  button.disabled=false;
-  button.textContent="Continue";
+ } catch (error) {
+  statusBox.textContent =
+   error.message || "Unable to send. Please try again.";
+
+  statusBox.className = "status error";
+
+ } finally {
+  button.disabled = false;
+  button.textContent = "Send message";
   button.removeAttribute("aria-busy");
  }
 });
 </script>
+
 </body>
 </html>
