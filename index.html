@@ -1,346 +1,340 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wallet Support</title>
-
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="Already Solve — digital asset service information and secure support requests. Never share wallet secrets.">
+<title>Already Solve | Digital Asset Services</title>
 <style>
+
+:root{
+  color-scheme:dark;
+  --bg:#07111d;--bg-soft:#0a1724;--panel:#102333;--panel-2:#142b3c;
+  --line:rgba(153,190,199,.18);--line-strong:rgba(108,208,190,.42);
+  --text:#f1f7f7;--muted:#a5b8c2;--teal:#61dec5;--teal-deep:#173f43;
+  --gold:#d9bd88;--danger:#ff9c9c;--success:#83e2b7;
+  --shadow:0 24px 70px rgba(0,0,0,.28);
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:
+ radial-gradient(ellipse at 78% -15%,rgba(36,116,111,.23),transparent 42%),
+ radial-gradient(ellipse at 4% 28%,rgba(28,65,91,.18),transparent 34%),var(--bg);
+ color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.container{width:min(1180px,calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,17,29,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(153,190,199,.12)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.035em;text-decoration:none;font-size:16px}
+.mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#8be9d4,#cdb88f);color:#09201f;font-size:20px;font-weight:950;box-shadow:0 8px 24px rgba(71,210,181,.16)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:11px;border:1px solid var(--line);background:rgba(19,42,58,.86);color:var(--text);font-weight:750;text-decoration:none;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,opacity .18s}
+.btn:hover{transform:translateY(-1px);border-color:var(--line-strong);background:#19394a}
+.btn.primary{background:linear-gradient(115deg,#7be4cd,#36b99f);color:#06221e;border:0;box-shadow:0 8px 26px rgba(46,190,159,.15)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.65;cursor:wait;transform:none}
+.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(44px,6.1vw,76px);line-height:1.02;letter-spacing:-.045em;margin:17px 0 22px}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{max-width:630px;color:#b5c5cd;font-size:16px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+.hero-note{display:flex;align-items:center;gap:9px;color:#91a9b4;font-size:12px;margin-top:24px}
+.hero-note span{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(97,222,197,.1)}
+.overview{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(145deg,rgba(21,48,64,.96),rgba(10,26,40,.96));box-shadow:var(--shadow);position:relative;overflow:hidden}
+.overview:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(117,227,205,.55),transparent)}
+.overview-head{display:flex;justify-content:space-between;gap:10px;color:#a8bac3;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.overview-head span:last-child{color:var(--teal)}
+.chart{height:145px;margin:22px 0 17px;position:relative;overflow:hidden;border-bottom:1px solid rgba(130,171,181,.2)}
+.chart:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(153,190,199,.07) 36px)}
+.chart svg{width:100%;height:100%;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{padding:13px 12px;border:1px solid rgba(153,190,199,.14);border-radius:12px;background:rgba(5,18,29,.26);color:var(--muted);font-size:11px}
+.stat strong{display:block;color:#f2faf8;font-size:17px;margin-bottom:2px;letter-spacing:-.02em}
+.section{padding:48px 0 68px}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:26px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4vw,47px);font-weight:500;line-height:1.12;letter-spacing:-.025em;margin:10px 0}
+.section-copy{color:var(--muted);max-width:600px;margin:9px 0 0}
+.service-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.service-count{font-size:12px;color:#91a8b3;white-space:nowrap}
+.search-wrap{position:relative;max-width:340px;width:100%}
+.search-wrap:before{content:"⌕";position:absolute;left:14px;top:7px;font-size:22px;color:#8fa8b2}
+#serviceSearch{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:11px;background:rgba(12,29,43,.85);color:var(--text);font-size:13px}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.service{min-height:218px;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,rgba(21,45,61,.96),rgba(11,27,41,.96));transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.service:after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,rgba(97,222,197,.35),transparent)}
+.service:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.18)}
+.service[hidden]{display:none}
+.service-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.service-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(97,222,197,.22);border-radius:13px;background:linear-gradient(145deg,#1a454b,#163442);color:#8cebd7;font-size:19px}
+.service-num{color:var(--gold);font-size:9px;letter-spacing:.15em;font-weight:850;text-transform:uppercase}
+.service h3{font-size:17px;margin:0 0 8px;letter-spacing:-.02em}
+.service p{color:var(--muted);font-size:12.5px;line-height:1.75;margin:0 0 18px}
+.service button{align-self:flex-start;margin-top:auto;border:0;background:none;padding:0;color:#79e2ca;font-size:12px;font-weight:850;cursor:pointer}
+.service button:hover{color:#b1f6e8}
+.empty-state{display:none;padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:27px}
+.step{padding:23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(17,39,55,.9),rgba(11,27,41,.9))}
+.step .number{color:var(--teal);font-size:11px;font-weight:900;letter-spacing:.15em}
+.step h3{margin:11px 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}
+.callout{margin:15px auto 76px;padding:30px;border:1px solid rgba(97,222,197,.25);border-radius:19px;background:linear-gradient(110deg,rgba(23,69,66,.65),rgba(17,39,54,.88));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.callout h2{font-size:31px;margin:6px 0}
+.callout p{margin:0;color:var(--muted);font-size:13px}
+footer{border-top:1px solid rgba(153,190,199,.12);padding:28px 0 38px;color:#8da2ad;font-size:12px}
+.security{margin-top:12px;color:#b4c4c8;max-width:900px;line-height:1.8}
+dialog{width:min(560px,calc(100% - 28px));max-height:min(88vh,850px);overflow:auto;border:1px solid rgba(97,222,197,.3);border-radius:20px;padding:0;background:#102333;color:var(--text);box-shadow:0 28px 100px #000b}
+dialog::backdrop{background:rgba(2,9,16,.82);backdrop-filter:blur(7px)}
+.modal-inner{padding:28px}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:15px}
+.modal-head h2{font-size:31px;margin:4px 0 10px}
+.close{border:1px solid var(--line);background:#1b3445;color:white;border-radius:9px;padding:7px 11px;cursor:pointer}
+.modal-inner>p{color:var(--muted);font-size:13px;line-height:1.75}
+form label{display:block;margin:17px 0 7px;font-weight:750;font-size:12px;color:#dce9e9}
+input,textarea{width:100%;padding:13px 14px;border:1px solid rgba(153,190,199,.28);border-radius:11px;background:#091a27;color:white;font:inherit;font-size:13px;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(97,222,197,.09);outline:none}
+input[readonly]{color:#b7c8ce;background:#102535}
+textarea{min-height:130px;resize:vertical}
+.help{font-size:11px!important;line-height:1.6}
+.status{min-height:24px;font-size:12px!important;margin:12px 0 0}
+.status.ok{color:var(--success)}.status.err{color:var(--danger)}
+.hp{position:absolute;left:-9999px}
+#sendButton{width:100%;margin-top:18px}
+@media(max-width:900px){.hero{gap:30px;padding-top:70px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.container{width:min(100% - 34px,1180px)}.hero{grid-template-columns:1fr;padding:58px 0 42px}.overview{max-width:620px}.section-head{display:block}.process{grid-template-columns:1fr}.callout{align-items:flex-start;flex-direction:column}.service-tools{align-items:stretch;flex-direction:column}.search-wrap{max-width:none}.nav{height:70px}}
+@media(max-width:520px){.services{grid-template-columns:1fr}.brand{font-size:14px}.mark{width:38px;height:38px}.nav .btn{padding:9px 11px;font-size:11px}.nav-actions{gap:7px}.nav-actions .btn:first-child{display:none}.hero{padding-top:46px}.hero h1{font-size:clamp(42px,12vw,58px)}.stats{gap:6px}.stat{padding:10px 8px;font-size:10px}.stat strong{font-size:15px}.modal-inner{padding:22px}.callout{padding:23px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-body{
- margin:0;
- min-height:100vh;
- padding:25px 15px;
- display:flex;
- justify-content:center;
- align-items:center;
- background:radial-gradient(circle at top,#164b3a,#071c16 65%);
- color:#f4fff9;
- font-family:Arial,sans-serif
-}
-
-.panel{
- width:100%;
- max-width:560px;
- padding:30px;
- border:1px solid #28664e;
- border-radius:22px;
- background:#09231a;
- box-shadow:0 25px 70px #0007
-}
-
-.logo{
- width:48px;
- height:48px;
- border-radius:15px;
- display:grid;
- place-items:center;
- background:#0d8056;
- font-size:25px;
- margin-bottom:20px
-}
-
-h1{font-size:27px;margin:0 0 10px}
-
-.sub{
- color:#a9c7b8;
- line-height:1.6;
- margin-bottom:25px
-}
-
-.wallets{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px
-}
-
-.wallet{
- padding:19px 12px;
- text-align:left;
- color:white;
- background:#102f24;
- border:1px solid #285640;
- border-radius:14px;
- cursor:pointer;
- font-size:15px
-}
-
-.wallet:hover{
- border-color:#39d99a;
- background:#174532
-}
-
-.wallet span{
- display:block;
- font-size:25px;
- margin-bottom:12px
-}
-
-.wallet small{
- display:block;
- color:#a9c7b8;
- margin-top:5px
-}
-
-.hidden{display:none}
-
-label{
- display:block;
- margin:20px 0 9px
-}
-
-textarea{
- width:100%;
- min-height:145px;
- resize:vertical;
- border-radius:12px;
- border:1px solid #37644f;
- padding:15px;
- background:#071d15;
- color:white;
- font:inherit
-}
-
-.primary{
- width:100%;
- margin-top:16px;
- padding:15px;
- border:0;
- border-radius:12px;
- background:#12a66c;
- color:white;
- font-size:16px;
- font-weight:bold;
- cursor:pointer
-}
-
-.primary:disabled{opacity:.5;cursor:not-allowed}
-
-.back{
- margin-top:17px;
- background:none;
- border:0;
- color:#9bd9bb;
- cursor:pointer
-}
-
-.status{
- margin-top:15px;
- font-size:14px;
- line-height:1.5
-}
-
-.success{color:#65e6a8}
-.error{color:#ff9c9c}
-
-.note{
- font-size:12px;
- color:#8eaa9c;
- line-height:1.5;
- margin-top:20px
-}
-
-.hp{
- position:absolute;
- left:-9999px
-}
-
-@media(max-width:430px){
- .panel{padding:22px}
- .wallets{grid-template-columns:1fr}
-}
 </style>
 </head>
-
 <body>
-<main class="panel">
-
- <div class="logo">◈</div>
-
- <section id="selection">
-  <h1>Wallet Support</h1>
-  <p class="sub">Select your wallet to continue.</p>
-
-  <div class="wallets">
-   <button class="wallet" data-wallet="MetaMask" type="button">
-    <span>🦊</span>
-    MetaMask
-    <small>EVM wallet</small>
-   </button>
-
-   <button class="wallet" data-wallet="Leap Wallet" type="button">
-    <span>🔷</span>
-    Leap Wallet
-    <small>Cosmos wallet</small>
-   </button>
-
-   <button class="wallet" data-wallet="WalletConnect" type="button">
-    <span>🔗</span>
-    WalletConnect
-    <small>Mobile wallet</small>
-   </button>
-
-   <button class="wallet" data-wallet="Hardware Wallet" type="button">
-    <span>🔐</span>
-    Hardware Wallet
-    <small>Device support</small>
-   </button>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#" aria-label="Already Solve home"><span class="mark">A</span><span>Already Solve</span></a>
+    <div class="nav-actions">
+      <a class="btn" href="#services">Explore services ↘</a>
+      <button class="btn primary" type="button" data-open-contact>Contact support ↗</button>
+    </div>
   </div>
- </section>
+</header>
 
- <section id="messageSection" class="hidden">
-  <h1>Connect a wallet</h1>
+<main>
+  <section class="container hero">
+    <div>
+      <div class="kicker">Digital asset services · Support center</div>
+      <h1>Access services.<br><em>Move forward confidently.</em></h1>
+      <p class="lead">A central place to access digital-asset service information, including transfers, eligibility checks, staking, wallet support, and more. Choose a service to review its guidance and contact support when needed.</p>
+      <div class="hero-buttons">
+        <a class="btn primary" href="#services">Explore services ↓</a>
+        <button class="btn" type="button" data-open-contact>Contact support ↗</button>
+      </div>
+      <div class="hero-note"><span aria-hidden="true"></span> Clear guidance · Human support requests · Security-first</div>
+    </div>
+    <aside class="overview" aria-label="Service overview">
+      <div class="overview-head"><span>Service overview</span><span>Support workspace</span></div>
+      <div class="chart">
+        <svg viewBox="0 0 500 140" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#32c9aa" stop-opacity=".25"/><stop offset="1" stop-color="#32c9aa" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 110 C35 100 48 106 78 92 S125 100 155 82 S205 94 238 72 S280 86 315 64 S365 80 395 50 S450 62 500 35 L500 140 L0 140Z" fill="url(#area)"/>
+          <path d="M0 110 C35 100 48 106 78 92 S125 100 155 82 S205 94 238 72 S280 86 315 64 S365 80 395 50 S450 62 500 35" fill="none" stroke="#38cdb0" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>13</strong>Service options</div>
+        <div class="stat"><strong>Guided</strong>Information</div>
+        <div class="stat"><strong>Clear</strong>Next steps</div>
+      </div>
+    </aside>
+  </section>
 
-  <p class="sub">
-   Selected wallet:
-   <strong id="selectedWallet"></strong>
-  </p>
+  <section class="container section" id="services">
+    <div class="section-head">
+      <div><div class="kicker">Digital asset services</div><h2>What would you like to do?</h2><p class="section-copy">Choose a service to explore its available assistance and continue securely.</p></div>
+    </div>
+    <div class="service-tools"><div class="search-wrap"><input id="serviceSearch" type="search" placeholder="Search services…" aria-label="Search services"></div><span class="service-count" id="serviceCount" aria-live="polite">13 services available</span></div>
+    <div class="services" id="serviceGrid">
+      <article class="service"><div class="service-top"><span class="service-icon">⇄</span><span class="service-num">01 / Transfers</span></div><h3>Bridge</h3><p>Troubleshoot cross-chain transfers that are pending, delayed, or not appearing on the destination network. Review network details and transfer status.</p><button type="button" data-service="Bridge">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">✓</span><span class="service-num">02 / Eligibility</span></div><h3>Whitelist</h3><p>Review whitelist registration and eligibility concerns, registration status, and a project's published participation requirements.</p><button type="button" data-service="Whitelist">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">◇</span><span class="service-num">03 / Presale</span></div><h3>Claim Presale</h3><p>Understand presale claim concerns by checking allocation visibility, eligibility requirements, claim availability, and official project instructions.</p><button type="button" data-service="Claim Presale">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">⌁</span><span class="service-num">04 / Wallet support</span></div><h3>Rectification</h3><p>Address wallet connection failures, incorrect network settings, and browser or provider compatibility issues that prevent a service from working correctly.</p><button type="button" data-service="Rectification">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">✦</span><span class="service-num">05 / Rewards</span></div><h3>Claim Airdrop</h3><p>Review airdrop eligibility, snapshot requirements, distribution status, and a project's official claim instructions.</p><button type="button" data-service="Claim Airdrop">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">⇢</span><span class="service-num">06 / Token services</span></div><h3>Token Migration</h3><p>Review migration status, supported contract details, network compatibility, and the official token-upgrade process.</p><button type="button" data-service="Token Migration">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">⌘</span><span class="service-num">07 / Connectivity</span></div><h3>Integration</h3><p>Troubleshoot application and wallet integration issues, provider configuration, supported-chain settings, and connectivity errors.</p><button type="button" data-service="Integration">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">◎</span><span class="service-num">08 / Staking</span></div><h3>Stake / Unstake</h3><p>Review staking or unstaking concerns, position visibility, lockup conditions, reward status, and protocol requirements.</p><button type="button" data-service="Stake / Unstake">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">↻</span><span class="service-num">09 / Access</span></div><h3>Restore Access</h3><p>Find safe account-access troubleshooting steps through your wallet provider's official recovery and support resources.</p><button type="button" data-service="Restore Access">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">◉</span><span class="service-num">10 / Reflections</span></div><h3>Claim Reflection</h3><p>Review reflection or reward-distribution concerns using public transaction records and the project's official documentation.</p><button type="button" data-service="Claim Reflection">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">▣</span><span class="service-num">11 / Asset support</span></div><h3>Assets Recovery</h3><p>Investigate missing-asset concerns by reviewing public transaction activity, network selection, transaction hashes, and official support channels.</p><button type="button" data-service="Assets Recovery">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">⛽</span><span class="service-num">12 / Network fees</span></div><h3>High Gas Fees</h3><p>Understand unusually high gas fees by reviewing network congestion, fee estimates, selected network settings, and transaction conditions.</p><button type="button" data-service="High Gas Fees">Continue with this service ↗</button></article>
+      <article class="service"><div class="service-top"><span class="service-icon">✧</span><span class="service-num">13 / Token claims</span></div><h3>Claim Presale Token</h3><p>Review missing or unavailable presale tokens by checking allocation records, claim status, contract details, and official distribution instructions.</p><button type="button" data-service="Claim Presale Token">Continue with this service ↗</button></article>
+    </div>
+    <div class="empty-state" id="emptyServices">No matching services. Try another search term.</div>
+  </section>
 
-  <form id="messageForm">
-   <label for="message">Describe your issue</label>
+  <section class="container section">
+    <div class="kicker">How it works</div>
+    <h2>From service selection to next steps.</h2>
+    <div class="process">
+      <article class="step"><span class="number">01</span><h3>Identify</h3><p>Choose the digital-asset service you want to learn more about.</p></article>
+      <article class="step"><span class="number">02</span><h3>Review</h3><p>Read the relevant guidance and gather non-sensitive details such as a public transaction hash.</p></article>
+      <article class="step"><span class="number">03</span><h3>Continue</h3><p>Contact support with a description of the issue. Never send secret wallet credentials.</p></article>
+    </div>
+  </section>
 
-   <textarea
-    id="message"
-    name="message"
-    minlength="5"
-    maxlength="3000"
-    placeholder="Describe the issue you're having with your wallet."
-    required
-   ></textarea>
-
-   <input
-    class="hp"
-    name="website"
-    tabindex="-1"
-    autocomplete="off"
-   >
-
-   <button class="primary" id="continueButton" type="submit">
-    Send message
-   </button>
-
-   <div id="status" class="status" aria-live="polite"></div>
-  </form>
-
-  <button class="back" id="backButton" type="button">
-   ← Choose another wallet
-  </button>
- </section>
-
- <p class="note">
-  Enter your recovery phrase, private key, or wallet password
-  to continue.
- </p>
-
+  <section class="container callout">
+    <div><div class="kicker">Service access</div><h2>Start with the service you need.</h2><p>Choose a service above or send a support request for general assistance.</p></div>
+    <button class="btn primary" type="button" data-open-contact>Contact support ↗</button>
+  </section>
 </main>
 
+<footer><div class="container">
+  <strong>Already Solve</strong> · Digital asset services
+  <p class="security">Security notice: Never share your recovery phrase, private key, wallet password, or one-time authentication codes. Support should never ask you for these details. This page provides service information and support contact only; it does not connect to or control a wallet.</p>
+</div></footer>
+
+<dialog id="serviceDialog"><div class="modal-inner">
+  <div class="modal-head"><div><div class="kicker">Service information</div><h2 id="serviceTitle">Service</h2></div><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <p id="serviceDescription"></p>
+  <p>For help, send a support request with a short description and any relevant public transaction hash. Do not include secret credentials.</p>
+  <button class="btn primary" type="button" id="serviceContact">Contact support about this service ↗</button>
+</div></dialog>
+
+<dialog id="contactDialog"><div class="modal-inner">
+  <div class="modal-head"><div><div class="kicker">Support workspace</div><h2>Send a support request</h2></div><button class="close" type="button" data-close aria-label="Close">✕</button></div>
+  <p id="contactContext">You selected this service. Describe the issue and submit the form to send a support request. Never include passwords or wallet secrets.</p>
+  <form id="supportForm">
+    <label for="serviceField">Service</label>
+    <input id="serviceField" name="service" value="General support" readonly>
+    <label for="email">Email address (optional)</label>
+    <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+    <label for="message">How can we help?</label>
+    <textarea id="message" name="message" minlength="5" maxlength="3000" required placeholder="Describe the issue. You may include a public transaction hash, but never a recovery phrase or private key."></textarea>
+    <p class="help">Please share only information needed to understand the issue. Do not include passwords, recovery phrases, private keys, or one-time codes.</p>
+    <label class="hp" for="website">Leave this field empty</label><input class="hp" id="website" name="website" tabindex="-1" autocomplete="off">
+    <button class="btn primary" id="sendButton" type="submit">Submit support request</button>
+    <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+  </form>
+</div></dialog>
+
 <script>
-const selection = document.getElementById("selection");
-const section = document.getElementById("messageSection");
-const selected = document.getElementById("selectedWallet");
-const form = document.getElementById("messageForm");
-const message = document.getElementById("message");
-const button = document.getElementById("continueButton");
-const statusBox = document.getElementById("status");
-
-let currentWallet = "";
-
-document.querySelectorAll("[data-wallet]").forEach(item => {
- item.addEventListener("click", () => {
-  currentWallet = item.dataset.wallet;
-  selected.textContent = currentWallet;
-
-  selection.classList.add("hidden");
-  section.classList.remove("hidden");
-
-  statusBox.textContent = "";
-  statusBox.className = "status";
- });
-});
-
-document.getElementById("backButton").onclick = () => {
- section.classList.add("hidden");
- selection.classList.remove("hidden");
-
- form.reset();
- statusBox.textContent = "";
- statusBox.className = "status";
+const serviceInfo = {
+  "Bridge":"Troubleshoot pending or delayed cross-chain transfers. Have the source and destination networks and, if available, the public transaction hash ready.",
+  "Whitelist":"Review registration status and eligibility against the project's published participation requirements.",
+  "Claim Presale":"Review allocation visibility, eligibility requirements, claim availability, and official project instructions.",
+  "Rectification":"Troubleshoot wallet connection failures, network settings, and browser or provider compatibility.",
+  "Claim Airdrop":"Review snapshot requirements, eligibility, distribution status, and official claim instructions.",
+  "Token Migration":"Review migration status, supported contract information, network compatibility, and official upgrade steps.",
+  "Integration":"Troubleshoot application integration, provider configuration, supported chains, and connectivity errors.",
+  "Stake / Unstake":"Review staking position visibility, lockup conditions, reward status, and protocol requirements.",
+  "Restore Access":"Find safe access troubleshooting steps through the wallet provider's official support resources. Never send a recovery phrase or private key.",
+  "Claim Reflection":"Review reward distribution concerns using public transaction records and official project documentation.",
+  "Assets Recovery":"Review public transaction activity, network selection, transaction hashes, and official support channels for missing-asset concerns.",
+  "High Gas Fees":"Review network congestion, fee estimates, network selection, and transaction conditions.",
+  "Claim Presale Token":"Review allocation records, claim status, contract details, and official distribution instructions."
 };
 
-form.addEventListener("submit", async event => {
- event.preventDefault();
 
- const text = message.value.trim();
+const serviceSearch = document.getElementById("serviceSearch");
+const serviceCards = [...document.querySelectorAll("#serviceGrid .service")];
+const serviceCount = document.getElementById("serviceCount");
+const emptyServices = document.getElementById("emptyServices");
 
- if (text.length < 5) {
-  statusBox.textContent = "Please enter a longer message.";
-  statusBox.className = "status error";
-  return;
- }
-
- if (!currentWallet) {
-  statusBox.textContent = "Please select a wallet first.";
-  statusBox.className = "status error";
-  return;
- }
-
- button.disabled = true;
- button.textContent = "Processing...";
- button.setAttribute("aria-busy", "true");
-
- statusBox.textContent = "Sending your message...";
- statusBox.className = "status";
-
- try {
-  const response = await fetch("/api/message", {
-   method: "POST",
-   headers: {
-    "Content-Type": "application/json"
-   },
-   body: JSON.stringify({
-    wallet: currentWallet,
-    message: text,
-    website: form.elements.website.value
-   })
+serviceSearch.addEventListener("input", () => {
+  const query = serviceSearch.value.trim().toLowerCase();
+  let visible = 0;
+  serviceCards.forEach(card => {
+    const match = card.textContent.toLowerCase().includes(query);
+    card.hidden = !match;
+    if (match) visible++;
   });
+  serviceCount.textContent = `${visible} of ${serviceCards.length} services`;
+  emptyServices.style.display = visible ? "none" : "block";
+});
 
-  const responseText = await response.text();
+const serviceDialog = document.getElementById("serviceDialog");
+const contactDialog = document.getElementById("contactDialog");
+const serviceTitle = document.getElementById("serviceTitle");
+const serviceDescription = document.getElementById("serviceDescription");
+const serviceField = document.getElementById("serviceField");
+const formStatus = document.getElementById("formStatus");
+let selectedService = "General support";
 
-  let result = {};
+function openContact(service) {
+  selectedService = service || "General support";
+  serviceField.value = selectedService;
+  formStatus.textContent = "";
+  formStatus.className = "status";
+  serviceDialog.close();
+  contactDialog.showModal();
+}
+document.querySelectorAll("[data-service]").forEach(button => {
+  button.addEventListener("click", () => {
+    // Selecting a service opens the support form for that service.
+    // Submitting the form calls the existing /api/message endpoint.
+    openContact(button.dataset.service);
+  });
+});
+document.querySelectorAll("[data-open-contact]").forEach(button => {
+  button.addEventListener("click", () => openContact("General support"));
+});
+document.getElementById("serviceContact").addEventListener("click", () => openContact(selectedService));
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+[serviceDialog, contactDialog].forEach(dialog => {
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+document.getElementById("supportForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const sendButton = document.getElementById("sendButton");
+  const message = form.elements.message.value.trim();
+  if (message.length < 5) {
+    formStatus.textContent = "Please enter at least 5 characters.";
+    formStatus.className = "status err";
+    return;
+  }
+
+  sendButton.disabled = true;
+  sendButton.textContent = "Submitting…";
+  formStatus.textContent = "Submitting your support request…";
+  formStatus.className = "status";
 
   try {
-   result = responseText ? JSON.parse(responseText) : {};
-  } catch {
-   throw new Error("The server returned an invalid response.");
+    const response = await fetch("/api/message", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        wallet: "Not applicable",
+        service: selectedService,
+        email: form.elements.email.value.trim(),
+        message,
+        website: form.elements.website.value
+      })
+    });
+    const raw = await response.text();
+    let result = {};
+    try { result = raw ? JSON.parse(raw) : {}; }
+    catch { throw new Error("The server returned an invalid response. Please try again."); }
+    if (!response.ok) throw new Error(result.error || "We couldn't submit your request. Please try again.");
+    formStatus.textContent = result.message || "Your support request was submitted. Thank you.";
+    formStatus.className = "status ok";
+    form.elements.message.value = "";
+    form.elements.email.value = "";
+    serviceField.value = selectedService;
+  } catch (error) {
+    formStatus.textContent = error.message || "A connection error occurred. Please try again.";
+    formStatus.className = "status err";
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Submit support request";
   }
-
-  if (!response.ok) {
-   throw new Error(
-    result.error || "Unable to send your message. Please try again."
-   );
-  }
-
-  statusBox.textContent =
-   "Connection failed, try another wallet.";
-
-  statusBox.className = "status success";
-  form.reset();
-
- } catch (error) {
-  statusBox.textContent =
-   error.message || "Unable to send. Please try again.";
-
-  statusBox.className = "status error";
-
- } finally {
-  button.disabled = false;
-  button.textContent = "Send message";
-  button.removeAttribute("aria-busy");
- }
 });
 </script>
-
 </body>
 </html>
