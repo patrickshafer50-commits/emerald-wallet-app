@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "We couldn't reach the email service. Please try again shortly." }, 502);
   }
 
-  if (!resendResponse.ok) return json({ error: "Your request could not be emailed right now. Please try again later." }, 502);
+  if (!resendResponse.ok) {   const errorDetails = await resendResponse.text();   console.error("Resend delivery error:", resendResponse.status, errorDetails);    return json({     error: "Email delivery failed. Please try again later."   }, 502); }
   return json({ message: "Your support request was emailed successfully. Thank you." });
 }
 
