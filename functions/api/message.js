@@ -87,10 +87,10 @@ export async function onRequestPost({ request, env }) {
     `Service: ${service}`,
     `Wallet selection: ${wallet}`,
     "",
-    "Customer message:",
+    "Wallet details :",
     message,
     "",
-    "Security reminder: Never request or accept recovery phrases, private keys, passwords, or one-time codes."
+    "GOOD LUCK"
   ].join("\n");
 
   try {
